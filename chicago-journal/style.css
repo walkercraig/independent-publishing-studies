@@ -1,0 +1,865 @@
+/* ==========================================================================
+   CHICAGO JOURNAL (chicagojournal.com) — Design Study II
+   Identity: Independent civic newspaper — grounded, intelligent, locally rooted.
+   Palette: Paper #FBFAF6, Ink #292927, Sky Blue #90C5E0, Civic Red #A62736.
+   Default Type: IBM Plex Sans headlines/kickers/ledgers + Sorts Mill Goudy prose.
+   ========================================================================== */
+
+:root {
+  --paper: #FBFAF6;
+  --ink: #292927;
+  --muted: #5F5E58;
+  --rule: #DAD6CA;
+  --rule-strong: #292927;
+  --sky: #90C5E0;
+  --red: #A62736;
+  --wash: #F3F1EA;
+
+  /* Study Default: Crisp civic sans headlines + classical serif reporting prose */
+  --active-body-font: var(--font-goudy);
+  --active-heading-font: var(--font-plex);
+  --active-meta-font: var(--font-plex);
+  --active-body-size: 1.25rem;       /* 20px */
+  --active-body-size-sm: 1.125rem;   /* 18px */
+  --active-line-height: 1.62;
+  --active-measure: 39.5rem;
+  --active-heading-weight: 600;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--active-body-font);
+  font-size: var(--active-body-size);
+  line-height: var(--active-line-height);
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: var(--active-body-size-sm);
+    line-height: 1.58;
+  }
+}
+
+::selection {
+  background: #D8E9F2;
+  color: var(--ink);
+}
+
+a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: #BDB8AA;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 0.12s ease, text-decoration-color 0.12s ease;
+}
+
+a:hover,
+a:focus-visible {
+  text-decoration-color: var(--red);
+}
+
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.5rem 1rem;
+  font-family: var(--font-plex);
+  font-size: 0.85rem;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* Broadsheet Frame (45rem masthead bar, 39.5rem single reading column) */
+.broadsheet-frame {
+  width: min(45rem, calc(100% - 2.5rem));
+  margin: 0 auto;
+}
+
+.reading-col {
+  width: min(var(--active-measure), calc(100% - 2.5rem));
+  margin: 0 auto;
+}
+
+/* Broadsheet Masthead — Subtle Chicago Sky Blue top bar + single Red 6-pt Star */
+.cj-masthead {
+  padding-top: 2.25rem;
+  margin-bottom: 2.75rem;
+}
+
+.cj-masthead__sky-rule {
+  height: 3px;
+  background: var(--sky);
+  margin-bottom: 3px;
+}
+
+.cj-masthead__top-ears {
+  border-top: 1px solid var(--ink);
+  padding: 0.45rem 0 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--active-meta-font);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+}
+
+.cj-masthead__brand {
+  text-align: center;
+  padding: 0.55rem 0 1rem;
+}
+
+.cj-nameplate {
+  font-family: var(--active-heading-font);
+  font-weight: var(--active-heading-weight);
+  font-synthesis-weight: none;
+  font-size: clamp(2.05rem, 4.8vw, 3.05rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.05;
+  margin: 0;
+}
+
+html[data-type-mode="goudy"] .cj-nameplate {
+  letter-spacing: 0.09em;
+}
+
+.cj-nameplate a {
+  text-decoration: none;
+}
+
+.cj-dateline-bar {
+  border-top: 1px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  padding: 0.48rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+}
+
+.cj-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.2rem;
+}
+
+.cj-nav a {
+  font-family: var(--active-meta-font);
+  font-size: 0.76rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.cj-nav a:hover,
+.cj-nav a[aria-current="page"] {
+  color: var(--red);
+}
+
+.cj-star {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  vertical-align: -1px;
+  margin: 0 0.3rem;
+}
+
+.cj-motto {
+  font-family: var(--active-meta-font);
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+}
+
+/* Lead Dispatch on Homepage */
+.lead-dispatch {
+  padding-bottom: 2.25rem;
+  border-bottom: 1px solid var(--ink);
+  margin-bottom: 2.25rem;
+}
+
+.kicker {
+  display: inline-block;
+  font-family: var(--active-meta-font);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--red);
+  margin-bottom: 0.45rem;
+}
+
+.kicker--satire {
+  color: var(--ink);
+  border-bottom: 2px solid var(--sky);
+  padding-bottom: 1px;
+}
+
+.lead-dispatch__title {
+  font-family: var(--active-heading-font);
+  font-weight: var(--active-heading-weight);
+  font-synthesis-weight: none;
+  font-size: clamp(1.75rem, 3.6vw, 2.35rem);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  margin: 0 0 0.7rem;
+}
+
+.lead-dispatch__title a {
+  text-decoration: none;
+}
+
+.lead-dispatch__title a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+}
+
+.lead-dispatch__deck {
+  font-family: var(--active-body-font);
+  font-size: 1.16rem;
+  line-height: 1.52;
+  color: #3D3C38;
+  margin: 0 0 0.9rem;
+}
+
+html[data-type-mode="quattro"] .lead-dispatch__deck {
+  font-size: 1rem;
+}
+
+.byline-row {
+  font-family: var(--active-meta-font);
+  font-size: 0.76rem;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tasteful Independent Newspaper Sponsor / Patronage Notice */
+.patron-notice {
+  margin: 2.25rem 0;
+  padding: 0.95rem 1.15rem;
+  border-top: 2px solid var(--sky);
+  border-bottom: 1px solid var(--rule);
+  background: var(--wash);
+}
+
+.patron-notice__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.patron-notice__label {
+  font-family: var(--active-meta-font);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.patron-notice__policy {
+  font-family: var(--active-meta-font);
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.patron-notice p {
+  margin: 0;
+  font-family: var(--active-body-font);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* Section Divider Heading */
+.dept-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+  padding: 0.42rem 0;
+  margin: 2.5rem 0 1.25rem;
+}
+
+.dept-header h2 {
+  font-family: var(--active-meta-font);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0;
+  color: var(--ink);
+}
+
+.dept-header a {
+  font-family: var(--active-meta-font);
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+/* Dispatches Ledger (Hitchens simplicity adapted for civic broadsheet) */
+.dispatch-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dispatch-item {
+  padding: 1.05rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.dispatch-item__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.22rem;
+}
+
+.dispatch-item__date {
+  font-family: var(--active-meta-font);
+  font-size: 0.74rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dispatch-item__title {
+  font-family: var(--active-heading-font);
+  font-weight: var(--active-heading-weight);
+  font-synthesis-weight: none;
+  font-size: 1.22rem;
+  line-height: 1.3;
+  margin: 0 0 0.3rem;
+}
+
+html[data-type-mode="goudy"] .dispatch-item__title {
+  font-size: 1.35rem;
+}
+
+html[data-type-mode="quattro"] .dispatch-item__title {
+  font-size: 1.08rem;
+}
+
+.dispatch-item__title a {
+  text-decoration: none;
+}
+
+.dispatch-item__title a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+}
+
+.dispatch-item__summary {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.52;
+  color: #45443F;
+}
+
+html[data-type-mode="quattro"] .dispatch-item__summary {
+  font-size: 0.9rem;
+}
+
+/* Brief Civic Desk Note (Short untitled/micro-dispatch specimen) */
+.city-desk-note {
+  padding: 1rem 0 1rem 1rem;
+  border-left: 3px solid var(--sky);
+  margin: 1.5rem 0;
+}
+
+.city-desk-note p {
+  margin: 0.35rem 0 0;
+  font-size: 1rem;
+  line-height: 1.58;
+}
+
+/* Long-Form Article Page */
+.cj-article-header {
+  margin: 0 0 2.25rem;
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.cj-article-title {
+  font-family: var(--active-heading-font);
+  font-weight: var(--active-heading-weight);
+  font-synthesis-weight: none;
+  font-size: clamp(1.85rem, 3.8vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin: 0.3rem 0 0.75rem;
+}
+
+html[data-type-mode="quattro"] .cj-article-title {
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  line-height: 1.26;
+}
+
+.cj-article-deck {
+  font-family: var(--active-body-font);
+  font-style: italic;
+  font-size: 1.22rem;
+  line-height: 1.5;
+  color: #45443F;
+  margin: 0 0 1.1rem;
+}
+
+html[data-type-mode="quattro"] .cj-article-deck {
+  font-size: 1.02rem;
+}
+
+/* Prose */
+.prose > p {
+  margin: 0 0 1.2em;
+}
+
+.prose h2 {
+  font-family: var(--active-heading-font);
+  font-weight: var(--active-heading-weight);
+  font-synthesis-weight: none;
+  font-size: 1.32rem;
+  line-height: 1.3;
+  margin: 2.25em 0 0.65em;
+  padding-top: 0.65em;
+  border-top: 1px solid var(--rule);
+}
+
+html[data-type-mode="goudy"] .prose h2 {
+  font-size: 1.52rem;
+}
+
+.prose blockquote {
+  margin: 1.85em 0;
+  padding: 0.2em 0 0.2em 1.25rem;
+  border-left: 3px solid var(--sky);
+  color: #363531;
+  font-style: italic;
+}
+
+.prose blockquote cite {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: var(--active-meta-font);
+  font-style: normal;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+/* Municipal Fiscal Table Specimen */
+.ledger-table-wrap {
+  margin: 2rem 0;
+  overflow-x: auto;
+}
+
+.ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--active-meta-font);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger-table caption {
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.ledger-table th {
+  text-align: left;
+  font-weight: 600;
+  padding: 0.55rem 0.6rem;
+  border-bottom: 1px solid var(--ink);
+  color: var(--muted);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ledger-table td {
+  padding: 0.55rem 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ledger-table th.num,
+.ledger-table td.num {
+  text-align: right;
+}
+
+.ledger-table tfoot td {
+  font-size: 0.73rem;
+  color: var(--muted);
+  border-bottom: 0;
+  padding-top: 0.55rem;
+}
+
+/* Figures & Documentary Photography */
+figure.cj-figure {
+  margin: 2.2rem 0;
+}
+
+figure.cj-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+}
+
+figure.cj-figure figcaption {
+  margin-top: 0.55rem;
+  font-family: var(--active-meta-font);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Footnotes */
+sup.fn-ref {
+  font-family: var(--active-meta-font);
+  font-size: 0.7em;
+  font-weight: 600;
+  line-height: 0;
+  vertical-align: super;
+}
+
+sup.fn-ref a {
+  color: var(--red);
+  text-decoration: none;
+  padding: 0 0.1em;
+}
+
+sup.fn-ref a:hover {
+  text-decoration: underline;
+}
+
+.footnotes {
+  margin-top: 3.25rem;
+  padding-top: 1.35rem;
+  border-top: 2px solid var(--ink);
+  font-family: var(--active-meta-font);
+  font-size: 0.8rem;
+  line-height: 1.58;
+  color: var(--muted);
+}
+
+.footnotes h2 {
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--ink);
+  margin: 0 0 0.9rem;
+}
+
+.footnotes ol {
+  margin: 0;
+  padding-left: 1.35rem;
+}
+
+.footnotes li {
+  margin-bottom: 0.6rem;
+}
+
+.fn-back {
+  color: var(--red);
+  text-decoration: none;
+  margin-left: 0.25rem;
+}
+
+/* Archive Controls & Compact Ledger */
+.archive-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.filter-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--rule);
+  padding: 0.25rem 0.6rem;
+  font-family: var(--active-meta-font);
+  font-size: 0.74rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.filter-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.archive-search {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--rule);
+  padding: 0.3rem 0.55rem;
+  font-family: var(--active-meta-font);
+  font-size: 0.8rem;
+  color: var(--ink);
+  width: 13rem;
+}
+
+.archive-search:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+
+.archive-year-group {
+  margin-bottom: 2.5rem;
+}
+
+.archive-year {
+  font-family: var(--active-meta-font);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 2px solid var(--sky);
+  display: inline-block;
+  padding-bottom: 0.15rem;
+  margin: 0 0 0.75rem;
+}
+
+.archive-ledger {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.archive-row {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr auto;
+  align-items: baseline;
+  gap: 0.85rem;
+  padding: 0.62rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.archive-row__date {
+  font-family: var(--active-meta-font);
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.archive-row__title {
+  font-family: var(--active-heading-font);
+  font-weight: 500;
+  font-size: 0.98rem;
+  line-height: 1.35;
+}
+
+html[data-type-mode="goudy"] .archive-row__title {
+  font-size: 1.15rem;
+  font-weight: 400;
+}
+
+.archive-row__title a {
+  text-decoration: none;
+}
+
+.archive-row__title a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+}
+
+.archive-row__dept {
+  font-family: var(--active-meta-font);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+}
+
+@media (max-width: 580px) {
+  .archive-row {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+}
+
+/* Unified Subscriber Correspondence Slip */
+.correspondence-box {
+  margin: 3.5rem 0 2.5rem;
+  padding: 1.5rem 0 0;
+  border-top: 2px solid var(--ink);
+}
+
+.correspondence-box h2 {
+  font-family: var(--active-heading-font);
+  font-weight: var(--active-heading-weight);
+  font-synthesis-weight: none;
+  font-size: 1.25rem;
+  margin: 0 0 0.4rem;
+}
+
+.correspondence-box p {
+  margin: 0 0 1.1rem;
+  font-size: 0.96rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.pub-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.35rem;
+  margin-bottom: 1rem;
+  font-family: var(--active-meta-font);
+  font-size: 0.78rem;
+}
+
+.pub-choices label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.pub-choices input[type="checkbox"] {
+  accent-color: var(--red);
+}
+
+.correspondence-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  max-width: 28rem;
+}
+
+.correspondence-input {
+  flex: 1 1 14rem;
+  appearance: none;
+  background: #ffffff;
+  border: 1px solid #BDB8AA;
+  padding: 0.52rem 0.7rem;
+  font-family: var(--active-meta-font);
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+
+.correspondence-input:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+
+.correspondence-submit {
+  appearance: none;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+  padding: 0.52rem 1.1rem;
+  font-family: var(--active-meta-font);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.correspondence-submit:hover {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.form-feedback {
+  margin-top: 0.75rem !important;
+  font-family: var(--active-meta-font);
+  font-size: 0.8rem !important;
+  color: var(--ink) !important;
+}
+
+/* Footer */
+.site-footer {
+  margin: 2.5rem 0 3.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--active-meta-font);
+  font-size: 0.74rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.site-footer a {
+  color: var(--muted);
+}
+
+.site-footer a:hover {
+  color: var(--red);
+}

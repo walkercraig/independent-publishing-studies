@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" data-pub="overview" data-page="home">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Independent Publishing — Three Editorial Design Studies</title>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <style>
+    :root {
+      --bg: #F6F5F0;
+      --ink: #252524;
+      --muted: #63625C;
+      --rule: #D8D5CA;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-goudy);
+      font-size: 1.1875rem;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    .folio {
+      width: min(56rem, calc(100% - 2.5rem));
+      margin: 0 auto;
+      padding: 3.5rem 0 4.5rem;
+    }
+    .folio-kicker {
+      font-family: var(--font-plex);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin: 0 0 0.5rem;
+    }
+    h1 {
+      font-weight: 400;
+      font-synthesis-weight: none;
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      line-height: 1.14;
+      margin: 0 0 0.75rem;
+    }
+    .lead {
+      font-style: italic;
+      color: var(--muted);
+      font-size: 1.25rem;
+      max-width: 42rem;
+      margin: 0 0 2.25rem;
+    }
+    .studies-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      padding: 2rem 0;
+      margin-bottom: 2.75rem;
+    }
+    @media (max-width: 860px) {
+      .studies-grid {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+      }
+    }
+    .study-col {
+      display: flex;
+      flex-direction: column;
+    }
+    .study-num {
+      font-family: var(--font-plex);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+    .study-col h2 {
+      font-weight: 400;
+      font-synthesis-weight: none;
+      font-size: 1.65rem;
+      margin: 0 0 0.25rem;
+      line-height: 1.2;
+    }
+    .study-col h2 a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .study-col h2 a:hover {
+      text-decoration: underline;
+    }
+    .study-domain {
+      font-family: var(--font-quattro);
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+    }
+    .swatches {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 0.95rem;
+    }
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border: 1px solid rgba(0,0,0,0.18);
+    }
+    .study-desc {
+      font-size: 1.02rem;
+      margin: 0 0 1rem;
+      color: #383836;
+    }
+    .study-type-note {
+      font-family: var(--font-plex);
+      font-size: 0.76rem;
+      line-height: 1.5;
+      color: var(--muted);
+      margin: 0 0 1.15rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--rule);
+    }
+    .study-links {
+      list-style: none;
+      padding: 0;
+      margin: auto 0 0;
+      font-family: var(--font-plex);
+      font-size: 0.8rem;
+    }
+    .study-links li {
+      padding: 0.38rem 0;
+      border-top: 1px solid var(--rule);
+    }
+    .study-links a {
+      color: var(--ink);
+      text-decoration: none;
+      display: flex;
+      justify-content: space-between;
+    }
+    .study-links a:hover {
+      text-decoration: underline;
+    }
+    .specimen-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      padding-top: 0.5rem;
+    }
+    @media (max-width: 760px) {
+      .specimen-section { grid-template-columns: 1fr; }
+    }
+    .specimen-box {
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--ink);
+    }
+    .specimen-box h3 {
+      font-family: var(--font-plex);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--muted);
+      margin: 0 0 0.65rem;
+    }
+    .spec-goudy {
+      font-family: var(--font-goudy);
+      font-size: 1.25rem;
+      line-height: 1.6;
+    }
+    .spec-quattro {
+      font-family: var(--font-quattro);
+      font-size: 1.02rem;
+      line-height: 1.72;
+    }
+    .howto {
+      margin-top: 2.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule);
+      font-family: var(--font-plex);
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="folio">
+    <p class="folio-kicker">Editorial Design &amp; Typography Studies &middot; Prepared for Craig Walker</p>
+    <h1>Three Homes for a Lifetime of Writing</h1>
+    <p class="lead">Working HTML &amp; CSS prototypes built with your actual writings, self-hosted SIL-OFL font files, zero frameworks, and Hitchens-inspired restraint.</p>
+
+    <section class="studies-grid" aria-label="Three publication studies">
+      <!-- Study I -->
+      <div class="study-col">
+        <span class="study-num">Study I &middot; Commonplace &amp; Heirloom</span>
+        <h2><a href="craig-walker/index.html">Craig Walker</a></h2>
+        <div class="study-domain">walkercraig.com</div>
+        <div class="swatches" aria-label="Monochrome palette">
+          <span class="swatch" style="background:#F4F4F2" title="Paper #F4F4F2"></span>
+          <span class="swatch" style="background:#B9B9B7" title="Light Gray #B9B9B7"></span>
+          <span class="swatch" style="background:#676767" title="Gray #676767"></span>
+          <span class="swatch" style="background:#282828" title="Ink #282828"></span>
+        </div>
+        <p class="study-desc">Left-aligned epistolary rhythm, strictly monochromatic graphite on rag paper. Accommodates untitled three-sentence observations, verse, archival photographs, and 6,000-word personal letters without cards or hero blurbs.</p>
+        <p class="study-type-note"><strong>Default Type:</strong> iA Writer Quattro prose (17.2px / 1.74) + Sorts Mill Goudy titles + quiet IBM Plex Sans tabular dates.</p>
+        <ul class="study-links">
+          <li><a href="craig-walker/index.html"><span>Homepage (Mixed Stream)</span><span>&rarr;</span></a></li>
+          <li><a href="craig-walker/archive.html"><span>Archive (2016&ndash;2026 Index)</span><span>&rarr;</span></a></li>
+          <li><a href="craig-walker/article.html"><span>Long Essay (<em>The Author is Dead&hellip;</em>)</span><span>&rarr;</span></a></li>
+          <li><a href="craig-walker/letter.html"><span>Family Letter (<em>Trying to Leave&hellip;</em>)</span><span>&rarr;</span></a></li>
+        </ul>
+      </div>
+
+      <!-- Study II -->
+      <div class="study-col">
+        <span class="study-num">Study II &middot; Civic Broadsheet</span>
+        <h2><a href="chicago-journal/index.html">Chicago Journal</a></h2>
+        <div class="study-domain">chicagojournal.com</div>
+        <div class="swatches" aria-label="Chicago palette">
+          <span class="swatch" style="background:#FBFAF6" title="Paper #FBFAF6"></span>
+          <span class="swatch" style="background:#292927" title="Ink #292927"></span>
+          <span class="swatch" style="background:#90C5E0" title="Chicago Sky Blue #90C5E0"></span>
+          <span class="swatch" style="background:#A62736" title="Civic Red #A62736"></span>
+        </div>
+        <p class="study-desc">Grounded independent newspaper authority stripped of ad-tech clutter. A 3px municipal sky-blue rule and single six-pointed star anchor civic investigations alongside Wink Swindell satire, street photography, and local patronage.</p>
+        <p class="study-type-note"><strong>Default Type:</strong> IBM Plex Sans SemiBold headlines, kickers &amp; fiscal tables + Sorts Mill Goudy investigative prose (20px / 1.62).</p>
+        <ul class="study-links">
+          <li><a href="chicago-journal/index.html"><span>Front Page &amp; Local Patron</span><span>&rarr;</span></a></li>
+          <li><a href="chicago-journal/archive.html"><span>Departments &amp; Civic Archive</span><span>&rarr;</span></a></li>
+          <li><a href="chicago-journal/article.html"><span>Investigation (<em>Open Chicago&rsquo;s Books</em>)</span><span>&rarr;</span></a></li>
+        </ul>
+      </div>
+
+      <!-- Study III -->
+      <div class="study-col">
+        <span class="study-num">Study III &middot; American Periodical</span>
+        <h2><a href="almanack/index.html">Almanack</a></h2>
+        <div class="study-domain">almanack.blog</div>
+        <div class="swatches" aria-label="Almanack palette">
+          <span class="swatch" style="background:#F9F8F3" title="Paper #F9F8F3"></span>
+          <span class="swatch" style="background:#28282A" title="Ink #28282A"></span>
+          <span class="swatch" style="background:#14365E" title="Federal Navy #14365E"></span>
+          <span class="swatch" style="background:#A62736" title="Rubric Red #A62736"></span>
+        </div>
+        <p class="study-desc">Purest descendant of Pat Dryburgh&rsquo;s Hitchens theme, minus its floating box-shadow card. Centered masthead, printer&rsquo;s ornament divider, dotted-leader contents table, book paragraph indents, and commonplace extracts.</p>
+        <p class="study-type-note"><strong>Default Type:</strong> Sorts Mill Goudy Roman &amp; Italic throughout (20.5px / 1.6, 1.5em book indent; zero faux-bold) + Plex tabular dates.</p>
+        <ul class="study-links">
+          <li><a href="almanack/index.html"><span>Homepage (Table of Contents)</span><span>&rarr;</span></a></li>
+          <li><a href="almanack/archive.html"><span>Volumes &amp; Small-Town Colophon</span><span>&rarr;</span></a></li>
+          <li><a href="almanack/article.html"><span>Essay (<em>Held in Usufruct</em>)</span><span>&rarr;</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="specimen-section" aria-label="Side-by-side body copy comparison">
+      <div class="specimen-box">
+        <h3>Sorts Mill Goudy &middot; 20.5px / 1.60 Leading (Self-Hosted WOFF2)</h3>
+        <p class="spec-goudy">A republic is mostly made of things like that: arrangements ordinary people stop noticing because they keep working. Two hundred fifty years in, Americans still know how to change the people in charge. <em>The harder test belongs to the people they just handed it to.</em></p>
+      </div>
+      <div class="specimen-box">
+        <h3>iA Writer Quattro &middot; 17.2px / 1.74 Leading (Self-Hosted WOFF2)</h3>
+        <p class="spec-quattro">A republic is mostly made of things like that: arrangements ordinary people stop noticing because they keep working. Two hundred fifty years in, Americans still know how to change the people in charge. <em>The harder test belongs to the people they just handed it to.</em></p>
+      </div>
+    </section>
+
+    <div class="howto">
+      <strong>Interactive Study Bar on Every Page:</strong> At the bottom of every prototype page, a dark review bar lets you switch live between <strong>Study Default</strong>, <strong>All Sorts Mill Goudy</strong>, <strong>All iA Writer Quattro</strong>, and <strong>IBM Plex Sans pairings</strong>, test <strong>Book Indent vs. Spaced Paragraphs</strong>, toggle the <strong>Marginalia specimen</strong> (on Craig Walker&rsquo;s essay), or press <code>T</code> / <code>Esc</code> to hide all review controls for uninterrupted reading. None of your live sites or repositories have been touched.
+    </div>
+  </div>
+</body>
+</html>

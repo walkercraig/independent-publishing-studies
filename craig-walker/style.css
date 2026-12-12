@@ -1,0 +1,760 @@
+/* ==========================================================================
+   CRAIG WALKER (walkercraig.com) — Design Study I
+   Identity: Writer's personal papers, commonplace book, correspondence & heirloom.
+   Palette: Strictly monochromatic (#F4F4F2 paper, #282828 ink, #676767, #B9B9B7).
+   Default Type: iA Writer Quattro prose + Sorts Mill Goudy titles + Plex dates.
+   ========================================================================== */
+
+:root {
+  --paper: #F4F4F2;
+  --ink: #282828;
+  --gray: #676767;
+  --light-gray: #B9B9B7;
+  --hairline: #D6D6D3;
+  --wash: #EAEAE7;
+
+  /* Study Default: Typewritten correspondence body + literary serif titles */
+  --active-body-font: var(--font-quattro);
+  --active-heading-font: var(--font-goudy);
+  --active-meta-font: var(--font-plex);
+  --active-body-size: 1.075rem;      /* 17.2px */
+  --active-body-size-sm: 0.9875rem;  /* 15.8px */
+  --active-line-height: 1.74;
+  --active-measure: 38rem;
+  --active-heading-weight: 400;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--active-body-font);
+  font-size: var(--active-body-size);
+  line-height: var(--active-line-height);
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: var(--active-body-size-sm);
+    line-height: 1.68;
+  }
+}
+
+::selection {
+  background: #DCDCD8;
+  color: var(--ink);
+}
+
+/* Links: Commandingly understated 1px underline in light gray, ink on hover */
+a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--light-gray);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color 0.12s ease;
+}
+
+a:hover,
+a:focus-visible {
+  text-decoration-color: var(--ink);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.5rem 1rem;
+  font-family: var(--font-plex);
+  font-size: 0.85rem;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* Page Frame — Left-aligned epistolary rhythm inside centered sheet */
+.wrap {
+  width: min(var(--active-measure), calc(100% - 2.5rem));
+  margin: 0 auto;
+}
+
+/* Header — Intimate, flush-left personal masthead */
+.site-header {
+  padding: 3.25rem 0 1.35rem;
+  border-bottom: 1px solid var(--light-gray);
+  margin-bottom: 2.75rem;
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.site-title {
+  font-family: var(--active-heading-font);
+  font-weight: 400;
+  font-synthesis-weight: none;
+  font-size: 1.55rem;
+  letter-spacing: 0.01em;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.site-title a {
+  text-decoration: none;
+}
+
+.site-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.2rem;
+}
+
+.site-nav a {
+  font-family: var(--active-meta-font);
+  font-size: 0.8125rem;
+  color: var(--gray);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--ink);
+  text-underline-offset: 0.28em;
+}
+
+/* Quiet Epigraph / Notebook Note on Homepage */
+.epigraph-intro {
+  font-family: var(--active-heading-font);
+  font-style: italic;
+  color: var(--gray);
+  font-size: 1.15rem;
+  line-height: 1.55;
+  margin: 0 0 2.75rem;
+}
+
+/* Section Labels */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 0.45rem;
+  margin: 3.25rem 0 1.4rem;
+}
+
+.section-head:first-child {
+  margin-top: 0;
+}
+
+.section-label {
+  font-family: var(--active-meta-font);
+  font-size: 0.74rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--gray);
+  margin: 0;
+}
+
+.section-more {
+  font-family: var(--active-meta-font);
+  font-size: 0.76rem;
+  color: var(--gray);
+}
+
+/* Untitled Short Observations & Notebook Entries (In-Stream) */
+.notebook-stream {
+  margin-bottom: 3rem;
+}
+
+.note-entry {
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.note-entry:first-of-type {
+  padding-top: 0.25rem;
+}
+
+.note-meta {
+  font-family: var(--active-meta-font);
+  font-size: 0.76rem;
+  color: var(--gray);
+  letter-spacing: 0.03em;
+  margin-bottom: 0.65rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.note-meta a {
+  color: var(--gray);
+  text-decoration: none;
+}
+
+.note-meta a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.note-entry p {
+  margin: 0 0 0.9rem;
+}
+
+.note-entry p:last-child {
+  margin-bottom: 0;
+}
+
+/* Hitchens-Inspired Minimal Contents Listing */
+.contents-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.contents-list:hover .contents-row {
+  opacity: 0.58;
+}
+
+.contents-list .contents-row:hover,
+.contents-list .contents-row:focus-within {
+  opacity: 1;
+}
+
+.contents-row {
+  transition: opacity 0.14s ease;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.contents-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 0.78rem 0;
+  text-decoration: none;
+}
+
+.contents-title-group {
+  min-width: 0;
+}
+
+.contents-title {
+  font-family: var(--active-heading-font);
+  font-weight: var(--active-heading-weight);
+  font-synthesis-weight: none;
+  font-size: 1.22rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+html[data-type-mode="quattro"] .contents-title {
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+.contents-kind {
+  font-family: var(--active-meta-font);
+  font-size: 0.72rem;
+  color: var(--gray);
+  margin-left: 0.55rem;
+  letter-spacing: 0.03em;
+}
+
+.contents-excerpt {
+  display: block;
+  font-family: var(--active-body-font);
+  font-size: 0.9rem;
+  color: var(--gray);
+  margin-top: 0.2rem;
+  line-height: 1.5;
+}
+
+.contents-date {
+  font-family: var(--active-meta-font);
+  font-size: 0.78rem;
+  color: var(--gray);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+@media (max-width: 540px) {
+  .contents-link {
+    flex-direction: column;
+    gap: 0.18rem;
+  }
+}
+
+/* Poetry / Verse Styling */
+.verse {
+  font-family: var(--font-goudy);
+  font-size: 1.18rem;
+  line-height: 1.62;
+  margin: 1.25rem 0;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--light-gray);
+}
+
+html[data-type-mode="quattro"] .verse {
+  font-family: var(--font-quattro);
+  font-size: 1rem;
+}
+
+.verse p {
+  margin: 0 0 1.05em;
+}
+
+.verse p:last-child {
+  margin-bottom: 0;
+}
+
+.verse-line {
+  display: block;
+  padding-left: 1.25em;
+  text-indent: -1.25em;
+}
+
+/* Long-Form Article / Letter */
+.article-header {
+  margin: 0 0 2.5rem;
+}
+
+.article-kicker {
+  font-family: var(--active-meta-font);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gray);
+  margin-bottom: 0.65rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.article-title {
+  font-family: var(--active-heading-font);
+  font-weight: var(--active-heading-weight);
+  font-synthesis-weight: none;
+  font-size: clamp(1.85rem, 3.5vw, 2.45rem);
+  line-height: 1.18;
+  margin: 0 0 0.85rem;
+  letter-spacing: -0.01em;
+}
+
+html[data-type-mode="quattro"] .article-title {
+  font-size: clamp(1.45rem, 2.8vw, 1.85rem);
+  line-height: 1.28;
+}
+
+.article-subtitle {
+  font-family: var(--active-heading-font);
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--gray);
+  margin: 0 0 1.25rem;
+}
+
+html[data-type-mode="quattro"] .article-subtitle {
+  font-size: 1.02rem;
+}
+
+.article-meta {
+  font-family: var(--active-meta-font);
+  font-size: 0.78rem;
+  color: var(--gray);
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--hairline);
+}
+
+/* Prose Rhythm */
+.prose {
+  position: relative;
+}
+
+.prose > p {
+  margin: 0 0 1.25em;
+}
+
+.prose h2 {
+  font-family: var(--active-heading-font);
+  font-weight: var(--active-heading-weight);
+  font-synthesis-weight: none;
+  font-size: 1.48rem;
+  line-height: 1.3;
+  margin: 2.4em 0 0.75em;
+}
+
+html[data-type-mode="quattro"] .prose h2 {
+  font-size: 1.2rem;
+}
+
+.prose blockquote {
+  margin: 1.85em 0;
+  padding: 0.15em 0 0.15em 1.35rem;
+  border-left: 1.5px solid var(--light-gray);
+  color: #3c3c3c;
+  font-style: italic;
+}
+
+.prose blockquote p {
+  margin: 0 0 0.75em;
+}
+
+.prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.prose blockquote cite {
+  display: block;
+  margin-top: 0.55em;
+  font-family: var(--active-meta-font);
+  font-style: normal;
+  font-size: 0.78rem;
+  color: var(--gray);
+}
+
+.prose hr {
+  border: 0;
+  text-align: center;
+  margin: 2.5rem 0;
+  height: auto;
+}
+
+.prose hr::before {
+  content: "·  ·  ·";
+  color: var(--gray);
+  font-family: var(--font-goudy);
+  letter-spacing: 0.25em;
+  font-size: 1rem;
+}
+
+/* Figures & Archival Photography */
+figure.archival-figure {
+  margin: 2.25rem 0;
+}
+
+figure.archival-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--hairline);
+  filter: grayscale(14%);
+}
+
+figure.archival-figure figcaption {
+  margin-top: 0.6rem;
+  font-family: var(--active-meta-font);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--gray);
+}
+
+/* Scanned Pencil Marginalia Specimen (Real graphite SVG stroke + postscript note, NEVER a handwriting font) */
+.marginalia-anchor {
+  position: relative;
+}
+
+.marginalia-note {
+  margin: 1.25rem 0;
+  padding: 0.75rem 1rem;
+  background: var(--wash);
+  border-left: 2px solid var(--gray);
+  font-family: var(--font-quattro);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #454545;
+}
+
+.marginalia-note__tag {
+  display: block;
+  font-family: var(--font-plex);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gray);
+  margin-bottom: 0.3rem;
+}
+
+.marginalia-note svg.pencil-mark {
+  display: block;
+  margin-bottom: 0.35rem;
+  width: 96px;
+  height: 14px;
+}
+
+@media (min-width: 1160px) {
+  .marginalia-note {
+    position: absolute;
+    right: -15.5rem;
+    top: 0;
+    width: 13.5rem;
+    margin: 0;
+    background: transparent;
+    border-left: 1px solid var(--light-gray);
+    padding: 0.1rem 0 0.1rem 0.85rem;
+  }
+}
+
+/* Footnotes */
+sup.fn-ref {
+  font-family: var(--active-meta-font);
+  font-size: 0.72em;
+  line-height: 0;
+  vertical-align: super;
+}
+
+sup.fn-ref a {
+  color: var(--gray);
+  text-decoration: none;
+  padding: 0 0.15em;
+}
+
+sup.fn-ref a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.footnotes {
+  margin-top: 3.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--light-gray);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--gray);
+}
+
+.footnotes h2 {
+  font-family: var(--active-meta-font);
+  font-size: 0.74rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gray);
+  margin: 0 0 0.9rem;
+}
+
+.footnotes ol {
+  margin: 0;
+  padding-left: 1.3rem;
+}
+
+.footnotes li {
+  margin-bottom: 0.65rem;
+}
+
+.fn-back {
+  text-decoration: none;
+  margin-left: 0.3em;
+}
+
+/* Archive Filter Controls */
+.archive-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin: 0 0 2.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--light-gray);
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.filter-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 0.22rem 0.55rem;
+  font-family: var(--active-meta-font);
+  font-size: 0.78rem;
+  color: var(--gray);
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  color: var(--ink);
+}
+
+.filter-btn[aria-pressed="true"] {
+  color: var(--ink);
+  border-color: var(--light-gray);
+  background: var(--wash);
+}
+
+.archive-search {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--light-gray);
+  padding: 0.25rem 0.1rem;
+  font-family: var(--active-meta-font);
+  font-size: 0.82rem;
+  color: var(--ink);
+  width: 12.5rem;
+}
+
+.archive-search:focus {
+  outline: none;
+  border-bottom-color: var(--ink);
+}
+
+.archive-year-group {
+  margin-bottom: 2.5rem;
+}
+
+.archive-year {
+  font-family: var(--active-meta-font);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--gray);
+  margin: 0 0 0.65rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Correspondence (Subscription) Slip — An Invitation, Not a Conversion Funnel */
+.correspondence-box {
+  margin: 3.75rem 0 2.5rem;
+  padding: 1.65rem 0 0;
+  border-top: 1px solid var(--ink);
+}
+
+.correspondence-box h2 {
+  font-family: var(--active-heading-font);
+  font-weight: 400;
+  font-synthesis-weight: none;
+  font-size: 1.35rem;
+  margin: 0 0 0.45rem;
+}
+
+.correspondence-box p {
+  margin: 0 0 1.15rem;
+  font-size: 0.92rem;
+  color: var(--gray);
+  line-height: 1.58;
+}
+
+.pub-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.35rem;
+  margin-bottom: 1rem;
+  font-family: var(--active-meta-font);
+  font-size: 0.8rem;
+  color: var(--ink);
+}
+
+.pub-choices label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.pub-choices input[type="checkbox"] {
+  accent-color: var(--ink);
+}
+
+.correspondence-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  max-width: 28rem;
+}
+
+.correspondence-input {
+  flex: 1 1 14rem;
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--light-gray);
+  padding: 0.52rem 0.7rem;
+  font-family: var(--active-meta-font);
+  font-size: 0.86rem;
+  color: var(--ink);
+}
+
+.correspondence-input:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+
+.correspondence-submit {
+  appearance: none;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+  padding: 0.52rem 1.05rem;
+  font-family: var(--active-meta-font);
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+}
+
+.correspondence-submit:hover {
+  background: #3d3d3d;
+}
+
+.form-feedback {
+  margin-top: 0.75rem !important;
+  font-family: var(--active-meta-font);
+  font-size: 0.8rem !important;
+  color: var(--ink) !important;
+}
+
+/* Footer / Colophon */
+.site-footer {
+  margin: 3rem 0 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hairline);
+  font-family: var(--active-meta-font);
+  font-size: 0.76rem;
+  color: var(--gray);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.site-footer a {
+  color: var(--gray);
+}
+
+.site-footer a:hover {
+  color: var(--ink);
+}
