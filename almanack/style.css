@@ -119,18 +119,23 @@ a:focus-visible {
 }
 
 .al-title {
-  font-family: var(--active-heading-font);
-  font-weight: var(--active-heading-weight);
+  font-family: var(--font-fell);
+  font-weight: 400;
   font-synthesis-weight: none;
-  font-size: clamp(2.55rem, 5.5vw, 3.65rem);
-  line-height: 1.06;
+  font-size: clamp(2.75rem, 5.8vw, 3.85rem);
+  line-height: 1.04;
   color: var(--navy);
-  letter-spacing: 0.015em;
+  letter-spacing: 0.01em;
   margin: 0 0 0.35rem;
 }
 
-html[data-type-mode="quattro"] .al-title {
-  font-size: clamp(2rem, 4.2vw, 2.65rem);
+/* Wordmark stays locked in IM Fell English even when testing reading fonts */
+html[data-type-mode="quattro"] .al-title,
+html[data-type-mode="goudy"] .al-title,
+html[data-type-mode="plex-goudy"] .al-title {
+  font-family: var(--font-fell);
+  font-weight: 400;
+  font-size: clamp(2.75rem, 5.8vw, 3.85rem);
 }
 
 .al-title a {
@@ -161,8 +166,8 @@ html[data-type-mode="quattro"] .al-subtitle {
 }
 
 .al-divider svg {
-  width: 148px;
-  height: 12px;
+  width: 176px;
+  height: 14px;
   display: block;
 }
 
@@ -519,7 +524,7 @@ html[data-type-mode="quattro"] .prose h2 {
   color: var(--muted);
 }
 
-/* Rubricated Section Break (Replaces manual "· ☆ · ☆ · ☆ ·" in Markdown!) */
+/* Subtle Colonial-Press Three-Star Section Break (Replaces manual "· ☆ · ☆ · ☆ ·") */
 .prose hr {
   border: 0;
   text-align: center;
@@ -528,10 +533,11 @@ html[data-type-mode="quattro"] .prose h2 {
 }
 
 .prose hr::before {
-  content: "✦   ✦   ✦";
+  content: "★   ★   ★";
   color: var(--red);
-  font-size: 0.68rem;
-  letter-spacing: 0.35em;
+  opacity: 0.82;
+  font-size: 0.56rem;
+  letter-spacing: 0.42em;
 }
 
 /* Archival Figures */
@@ -547,9 +553,25 @@ figure.al-figure img {
 }
 
 figure.al-figure--coin img {
-  max-width: 210px;
+  max-width: 156px;
   margin: 0 auto;
   border: 0;
+  border-radius: 50%;
+}
+
+.al-colophon-seal {
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 0.75rem;
+  opacity: 0.88;
+}
+
+.al-colophon-wordmark {
+  font-family: var(--font-fell);
+  font-size: 1.05rem;
+  color: var(--navy);
+  letter-spacing: 0.02em;
 }
 
 figure.al-figure figcaption {
