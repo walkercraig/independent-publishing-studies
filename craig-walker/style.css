@@ -12,6 +12,8 @@
   --light-gray: #B9B9B7;
   --hairline: #D6D6D3;
   --wash: #EAEAE7;
+  --quote-ink: #3C3C3C;
+  --selection-bg: #DCDCD8;
 
   /* Study Default: Typewritten correspondence body + literary serif titles */
   --active-body-font: var(--font-quattro);
@@ -22,6 +24,30 @@
   --active-line-height: 1.74;
   --active-measure: 38rem;
   --active-heading-weight: 400;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    --paper: #161615;
+    --ink: #E8E8E4;
+    --gray: #9A9A95;
+    --light-gray: #42423F;
+    --hairline: #2C2C2A;
+    --wash: #20201E;
+    --quote-ink: #C8C8C3;
+    --selection-bg: #353532;
+  }
+}
+
+html[data-theme="dark"] {
+  --paper: #161615;
+  --ink: #E8E8E4;
+  --gray: #9A9A95;
+  --light-gray: #42423F;
+  --hairline: #2C2C2A;
+  --wash: #20201E;
+  --quote-ink: #C8C8C3;
+  --selection-bg: #353532;
 }
 
 *, *::before, *::after {
@@ -54,7 +80,7 @@ body {
 }
 
 ::selection {
-  background: #DCDCD8;
+  background: var(--selection-bg);
   color: var(--ink);
 }
 
@@ -101,33 +127,86 @@ a:focus-visible {
   margin: 0 auto;
 }
 
-/* Header — Intimate, flush-left personal masthead */
+/* Header — Pure CSS Beveled Sorts Mill Goudy Wordmark + Quiet Navigation */
 .site-header {
-  padding: 3.25rem 0 1.35rem;
+  padding: 3.15rem 0 1.25rem;
   border-bottom: 1px solid var(--light-gray);
   margin-bottom: 2.75rem;
 }
 
 .site-header__inner {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem 1.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.05rem;
 }
 
 .site-title {
-  font-family: var(--active-heading-font);
-  font-weight: 400;
-  font-synthesis-weight: none;
-  font-size: 1.55rem;
-  letter-spacing: 0.01em;
   margin: 0;
-  line-height: 1.2;
+  line-height: 1;
 }
 
-.site-title a {
+/* Wordmark locked in Sorts Mill Goudy across all reading-font modes */
+.cw-wordmark {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35em 0.72em;
+  font-family: var(--font-goudy);
+  font-weight: 400;
+  font-synthesis-weight: none;
+  font-size: clamp(1.75rem, 4.6vw, 2.55rem);
+  line-height: 1;
   text-decoration: none;
+  color: #FFFFFF;
+  -webkit-text-stroke: 0.35px rgba(40, 40, 40, 0.24);
+  text-shadow:
+    0 -0.5px 0 rgba(255, 255, 255, 0.95),
+    0 0 1px rgba(40, 40, 40, 0.24),
+    0 1px 1.25px rgba(40, 40, 40, 0.30),
+    0 2.5px 5px rgba(40, 40, 40, 0.14);
+  transition: opacity 0.15s ease;
+}
+
+.cw-wordmark:hover {
+  text-decoration: none;
+  opacity: 0.88;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .cw-wordmark {
+    color: #FFFFFF;
+    -webkit-text-stroke: 0;
+    text-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.7),
+      0 0 1px rgba(255, 255, 255, 0.16);
+  }
+}
+
+html[data-theme="dark"] .cw-wordmark {
+  color: #FFFFFF;
+  -webkit-text-stroke: 0;
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.7),
+    0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+.cw-word {
+  display: inline-flex;
+  align-items: center;
+}
+
+.cw-cap {
+  font-size: 1em;
+  line-height: 1;
+  margin-right: 0.24em;
+}
+
+.cw-rest {
+  font-size: 0.73em;
+  line-height: 1;
+  letter-spacing: 0.28em;
+  margin-right: -0.28em;
 }
 
 .site-nav ul {
@@ -423,7 +502,7 @@ html[data-type-mode="quattro"] .prose h2 {
   margin: 1.85em 0;
   padding: 0.15em 0 0.15em 1.35rem;
   border-left: 1.5px solid var(--light-gray);
-  color: #3c3c3c;
+  color: var(--quote-ink);
   font-style: italic;
 }
 
@@ -493,7 +572,7 @@ figure.archival-figure figcaption {
   font-family: var(--font-quattro);
   font-size: 0.82rem;
   line-height: 1.55;
-  color: #454545;
+  color: var(--quote-ink);
 }
 
 .marginalia-note__tag {

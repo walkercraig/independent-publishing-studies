@@ -11,6 +11,7 @@
   var STORAGE_TYPE = "cw_study_type_" + pub;
   var STORAGE_PARA = "cw_study_para_" + pub;
   var STORAGE_MARG = "cw_study_marginalia";
+  var STORAGE_THEME = "cw_study_theme_" + pub;
   var STORAGE_HIDE = "cw_study_hidden";
 
   function getSaved(key, fallback) {
@@ -33,12 +34,16 @@
   if (pub === "almanack" && currentType === "sans-goudy") currentType = "default";
   var currentPara = getSaved(STORAGE_PARA, "default");
   var currentMarg = getSaved(STORAGE_MARG, "on");
+  var currentTheme = getSaved(STORAGE_THEME, "light");
   var isHidden = getSaved(STORAGE_HIDE, "false") === "true";
 
   function applyState() {
     root.setAttribute("data-type-mode", currentType);
     root.setAttribute("data-para-mode", currentPara);
     root.setAttribute("data-marginalia", currentMarg);
+    if (pub === "craig-walker") {
+      root.setAttribute("data-theme", currentTheme);
+    }
     if (isHidden) {
       root.setAttribute("data-study-hidden", "true");
     } else {
@@ -85,6 +90,9 @@
         '<button type="button" class="study-bar__btn" data-set-para="default">Default</button>' +
         '<button type="button" class="study-bar__btn" data-set-para="indent">Book Indent</button>' +
         '<button type="button" class="study-bar__btn" data-set-para="spaced">Spaced</button>' +
+        (pub === "craig-walker"
+          ? '<button type="button" class="study-bar__btn" data-toggle-theme="1">Dark Mode</button>'
+          : '') +
         (document.querySelector(".marginalia-note")
           ? '<button type="button" class="study-bar__btn" data-toggle-marg="1">Marginalia</button>'
           : '') +
@@ -111,6 +119,10 @@
         var pval = paraBtns[j].getAttribute("data-set-para");
         paraBtns[j].setAttribute("aria-pressed", pval === currentPara ? "true" : "false");
       }
+      var themeBtn = bar.querySelector("[data-toggle-theme]");
+      if (themeBtn) {
+        themeBtn.setAttribute("aria-pressed", currentTheme === "dark" ? "true" : "false");
+      }
       var margBtn = bar.querySelector("[data-toggle-marg]");
       if (margBtn) {
         margBtn.setAttribute("aria-pressed", currentMarg === "on" ? "true" : "false");
@@ -132,6 +144,11 @@
       } else if (t.hasAttribute("data-set-para")) {
         currentPara = t.getAttribute("data-set-para");
         setSaved(STORAGE_PARA, currentPara);
+        applyState();
+        syncButtons();
+      } else if (t.hasAttribute("data-toggle-theme")) {
+        currentTheme = currentTheme === "dark" ? "light" : "dark";
+        setSaved(STORAGE_THEME, currentTheme);
         applyState();
         syncButtons();
       } else if (t.hasAttribute("data-toggle-marg")) {
