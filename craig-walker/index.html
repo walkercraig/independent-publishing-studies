@@ -13,6 +13,56 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <!-- True sculpted inner bevel for light rag paper (#F4F4F2): sunlit top-left facet, cool graphite inner bottom-right bevel, crisp chiseled edge (no fuzzy drop shadow) -->
+      <filter id="cw-bevel-light" x="-4%" y="-10%" width="108%" height="120%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="0.95" result="blur"/>
+        <!-- Inner bottom-right bevel shading inside the white letterform -->
+        <feOffset in="blur" dx="-1.1" dy="-1.1" result="offShade"/>
+        <feComposite in="SourceAlpha" in2="offShade" operator="out" result="shadeMask"/>
+        <feFlood flood-color="#4A4A48" flood-opacity="0.62" result="shadeColor"/>
+        <feComposite in="shadeColor" in2="shadeMask" operator="in" result="innerShade"/>
+        <!-- Inner top-left sunlit highlight facet -->
+        <feOffset in="blur" dx="0.9" dy="0.9" result="offLight"/>
+        <feComposite in="SourceAlpha" in2="offLight" operator="out" result="lightMask"/>
+        <feFlood flood-color="#FFFFFF" flood-opacity="1" result="lightColor"/>
+        <feComposite in="lightColor" in2="lightMask" operator="in" result="innerLight"/>
+        <!-- Crisp chiseled outer edge (no wide shadow) to separate white relief from #F4F4F2 paper -->
+        <feOffset in="SourceAlpha" dx="0.65" dy="0.75" result="edgeOffBR"/>
+        <feFlood flood-color="#282828" flood-opacity="0.34" result="edgeColorBR"/>
+        <feComposite in="edgeColorBR" in2="edgeOffBR" operator="in" result="edgeBR"/>
+        <feOffset in="SourceAlpha" dx="-0.35" dy="-0.35" result="edgeOffTL"/>
+        <feFlood flood-color="#282828" flood-opacity="0.16" result="edgeColorTL"/>
+        <feComposite in="edgeColorTL" in2="edgeOffTL" operator="in" result="edgeTL"/>
+        <feMerge>
+          <feMergeNode in="edgeBR"/>
+          <feMergeNode in="edgeTL"/>
+          <feMergeNode in="SourceGraphic"/>
+          <feMergeNode in="innerShade"/>
+          <feMergeNode in="innerLight"/>
+        </feMerge>
+      </filter>
+
+      <!-- True sculpted inner bevel for dark charcoal mode (#161615) -->
+      <filter id="cw-bevel-dark" x="-4%" y="-10%" width="108%" height="120%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="0.95" result="blur"/>
+        <feOffset in="blur" dx="-1.1" dy="-1.1" result="offShade"/>
+        <feComposite in="SourceAlpha" in2="offShade" operator="out" result="shadeMask"/>
+        <feFlood flood-color="#585854" flood-opacity="0.65" result="shadeColor"/>
+        <feComposite in="shadeColor" in2="shadeMask" operator="in" result="innerShade"/>
+        <feOffset in="blur" dx="0.9" dy="0.9" result="offLight"/>
+        <feComposite in="SourceAlpha" in2="offLight" operator="out" result="lightMask"/>
+        <feFlood flood-color="#FFFFFF" flood-opacity="1" result="lightColor"/>
+        <feComposite in="lightColor" in2="lightMask" operator="in" result="innerLight"/>
+        <feMerge>
+          <feMergeNode in="SourceGraphic"/>
+          <feMergeNode in="innerShade"/>
+          <feMergeNode in="innerLight"/>
+        </feMerge>
+      </filter>
+    </defs>
+  </svg>
   <div class="wrap">
     <header class="site-header">
       <div class="site-header__inner">

@@ -146,7 +146,8 @@ a:focus-visible {
   line-height: 1;
 }
 
-/* Wordmark locked in Sorts Mill Goudy across all reading-font modes */
+/* Wordmark locked in Sorts Mill Goudy across all reading-font modes
+   Uses true directional inner bevel (SVG filter #cw-bevel) rather than a flat drop shadow */
 .cw-wordmark {
   display: inline-flex;
   flex-wrap: wrap;
@@ -158,13 +159,8 @@ a:focus-visible {
   font-size: clamp(1.75rem, 4.6vw, 2.55rem);
   line-height: 1;
   text-decoration: none;
-  color: #FFFFFF;
-  -webkit-text-stroke: 0.35px rgba(40, 40, 40, 0.24);
-  text-shadow:
-    0 -0.5px 0 rgba(255, 255, 255, 0.95),
-    0 0 1px rgba(40, 40, 40, 0.24),
-    0 1px 1.25px rgba(40, 40, 40, 0.30),
-    0 2.5px 5px rgba(40, 40, 40, 0.14);
+  color: #FDFDFC;
+  filter: url(#cw-bevel-light);
   transition: opacity 0.15s ease;
 }
 
@@ -176,19 +172,13 @@ a:focus-visible {
 @media (prefers-color-scheme: dark) {
   html:not([data-theme="light"]) .cw-wordmark {
     color: #FFFFFF;
-    -webkit-text-stroke: 0;
-    text-shadow:
-      0 1px 2px rgba(0, 0, 0, 0.7),
-      0 0 1px rgba(255, 255, 255, 0.16);
+    filter: url(#cw-bevel-dark);
   }
 }
 
 html[data-theme="dark"] .cw-wordmark {
   color: #FFFFFF;
-  -webkit-text-stroke: 0;
-  text-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.7),
-    0 0 1px rgba(255, 255, 255, 0.16);
+  filter: url(#cw-bevel-dark);
 }
 
 .cw-word {
