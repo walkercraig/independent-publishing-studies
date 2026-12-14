@@ -41,7 +41,7 @@
     root.setAttribute("data-type-mode", currentType);
     root.setAttribute("data-para-mode", currentPara);
     root.setAttribute("data-marginalia", currentMarg);
-    if (pub === "craig-walker") {
+    if (pub === "craig-walker" || pub === "chicago-journal") {
       root.setAttribute("data-theme", currentTheme);
     }
     if (isHidden) {
@@ -90,7 +90,7 @@
         '<button type="button" class="study-bar__btn" data-set-para="default">Default</button>' +
         '<button type="button" class="study-bar__btn" data-set-para="indent">Book Indent</button>' +
         '<button type="button" class="study-bar__btn" data-set-para="spaced">Spaced</button>' +
-        (pub === "craig-walker"
+        (pub === "craig-walker" || pub === "chicago-journal"
           ? '<button type="button" class="study-bar__btn" data-toggle-theme="1">Dark Mode</button>'
           : '') +
         (document.querySelector(".marginalia-note")

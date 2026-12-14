@@ -6,6 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Chicago Journal — Notes on the Great American City</title>
   <meta name="description" content="Independent civic commentary, reporting, history, and satire on Chicago and its metropolitan area.">
+  <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="../assets/css/fonts.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../assets/css/study-bar.css">
@@ -13,6 +14,47 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <!-- Sculpted beveled black ink for light newsprint (#FBFAF6) — matches dark Chicago Journal wordmark -->
+      <filter id="cj-bevel-light" x="-4%" y="-10%" width="108%" height="120%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="0.95" result="blur"/>
+        <!-- Crisp top-left light facet carved inside the black letterform -->
+        <feOffset in="blur" dx="1.05" dy="1.05" result="offLight"/>
+        <feComposite in="SourceAlpha" in2="offLight" operator="out" result="lightMask"/>
+        <feFlood flood-color="#FFFFFF" flood-opacity="0.46" result="lightColor"/>
+        <feComposite in="lightColor" in2="lightMask" operator="in" result="innerLight"/>
+        <!-- Deep inner lower-right facet -->
+        <feOffset in="blur" dx="-1.0" dy="-1.0" result="offShade"/>
+        <feComposite in="SourceAlpha" in2="offShade" operator="out" result="shadeMask"/>
+        <feFlood flood-color="#000000" flood-opacity="0.72" result="shadeColor"/>
+        <feComposite in="shadeColor" in2="shadeMask" operator="in" result="innerShade"/>
+        <feMerge>
+          <feMergeNode in="SourceGraphic"/>
+          <feMergeNode in="innerShade"/>
+          <feMergeNode in="innerLight"/>
+        </feMerge>
+      </filter>
+
+      <!-- Sculpted beveled luminous white for dark charcoal (#171716) — matches white Chicago Journal wordmark -->
+      <filter id="cj-bevel-dark" x="-4%" y="-10%" width="108%" height="120%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="0.95" result="blur"/>
+        <feOffset in="blur" dx="-1.1" dy="-1.1" result="offShade"/>
+        <feComposite in="SourceAlpha" in2="offShade" operator="out" result="shadeMask"/>
+        <feFlood flood-color="#585854" flood-opacity="0.65" result="shadeColor"/>
+        <feComposite in="shadeColor" in2="shadeMask" operator="in" result="innerShade"/>
+        <feOffset in="blur" dx="0.9" dy="0.9" result="offLight"/>
+        <feComposite in="SourceAlpha" in2="offLight" operator="out" result="lightMask"/>
+        <feFlood flood-color="#FFFFFF" flood-opacity="1" result="lightColor"/>
+        <feComposite in="lightColor" in2="lightMask" operator="in" result="innerLight"/>
+        <feMerge>
+          <feMergeNode in="SourceGraphic"/>
+          <feMergeNode in="innerShade"/>
+          <feMergeNode in="innerLight"/>
+        </feMerge>
+      </filter>
+    </defs>
+  </svg>
 
   <header class="cj-masthead broadsheet-frame">
     <div class="cj-masthead__sky-rule" aria-hidden="true"></div>
@@ -22,7 +64,7 @@
       <span>Free by Email &amp; RSS</span>
     </div>
     <div class="cj-masthead__brand">
-      <p class="cj-nameplate"><a href="index.html">Chicago Journal</a></p>
+      <p class="cj-nameplate"><a href="index.html" class="cj-wordmark" aria-label="Chicago Journal"><span class="cj-word" aria-hidden="true"><span class="cj-cap">C</span><span class="cj-rest">HICAGO</span></span><span class="cj-word" aria-hidden="true"><span class="cj-cap">J</span><span class="cj-rest">OURNAL</span></span></a></p>
     </div>
     <div class="cj-dateline-bar">
       <nav class="cj-nav" aria-label="Primary">
@@ -33,9 +75,7 @@
           <li><a href="#subscribe">Subscribe</a></li>
         </ul>
       </nav>
-      <span class="cj-motto"><svg class="cj-star" viewBox="0 0 24 24" fill="#A62736" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <polygon points="12,0.8 14.3,8.1 21.7,6.4 16.6,12 21.7,17.6 14.3,15.9 12,23.2 9.7,15.9 2.3,17.6 7.4,12 2.3,6.4 9.7,8.1"/>
-</svg> Independent Civic Press</span>
+      <span class="cj-motto"><img class="cj-star-seal" src="../assets/images/chicago-star-seal.png" width="16" height="16" alt=""> Independent Civic Press</span>
     </div>
   </header>
 
@@ -147,8 +187,11 @@
   </main>
 
   <footer class="site-footer broadsheet-frame">
-    <span>&copy; Chicago Journal &middot; Edited by Craig Walker &middot; A Challenge Media Publication</span>
-    <span><a href="archive.html">Archive</a> &middot; <a href="#patron">Sponsor an Edition</a> &middot; <a href="#subscribe">Newsletter</a> &middot; <a href="#main">RSS</a></span>
+    <img class="cj-footer-seal" src="../assets/images/chicago-star-seal.png" width="36" height="36" alt="Chicago Journal seal">
+    <div class="site-footer__row">
+      <span>&copy; Chicago Journal &middot; Edited by Craig Walker &middot; A Challenge Media Publication</span>
+      <span><a href="archive.html">Archive</a> &middot; <a href="#patron">Sponsor an Edition</a> &middot; <a href="#subscribe">Newsletter</a> &middot; <a href="#main">RSS</a></span>
+    </div>
   </footer>
 </body>
 </html>
