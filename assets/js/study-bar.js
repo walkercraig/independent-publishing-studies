@@ -28,7 +28,9 @@
   }
 
   var currentType = getSaved(STORAGE_TYPE, "default");
-  if (pub === "almanack" && currentType === "plex-goudy") currentType = "default";
+  if (currentType === "plex-goudy") currentType = "sans-goudy";
+  if (currentType === "plex-quattro") currentType = "sans-quattro";
+  if (pub === "almanack" && currentType === "sans-goudy") currentType = "default";
   var currentPara = getSaved(STORAGE_PARA, "default");
   var currentMarg = getSaved(STORAGE_MARG, "on");
   var isHidden = getSaved(STORAGE_HIDE, "false") === "true";
@@ -74,8 +76,8 @@
         '<button type="button" class="study-bar__btn" data-set-type="default">Study Default</button>' +
         '<button type="button" class="study-bar__btn" data-set-type="goudy">All Sorts Mill Goudy</button>' +
         '<button type="button" class="study-bar__btn" data-set-type="quattro">All iA Writer Quattro</button>' +
-        '<button type="button" class="study-bar__btn" data-set-type="' + (pub === "craig-walker" ? "plex-goudy" : "plex-quattro") + '">' +
-          (pub === "craig-walker" ? "Plex + Goudy" : "Plex + Quattro") +
+        '<button type="button" class="study-bar__btn" data-set-type="' + (pub === "craig-walker" ? "sans-goudy" : "sans-quattro") + '">' +
+          (pub === "craig-walker" ? "Source Sans + Goudy" : "Source Sans + Quattro") +
         '</button>' +
       '</div>' +
       '<div class="study-bar__group" role="group" aria-label="Paragraph and margin options">' +

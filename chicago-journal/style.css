@@ -2,7 +2,7 @@
    CHICAGO JOURNAL (chicagojournal.com) — Design Study II
    Identity: Independent civic newspaper — grounded, intelligent, locally rooted.
    Palette: Paper #FBFAF6, Ink #292927, Sky Blue #90C5E0, Civic Red #A62736.
-   Default Type: IBM Plex Sans headlines/kickers/ledgers + Sorts Mill Goudy prose.
+   Default Type: Source Sans 3 headlines/kickers/ledgers + Sorts Mill Goudy prose.
    ========================================================================== */
 
 :root {
@@ -17,8 +17,8 @@
 
   /* Study Default: Crisp civic sans headlines + classical serif reporting prose */
   --active-body-font: var(--font-goudy);
-  --active-heading-font: var(--font-plex);
-  --active-meta-font: var(--font-plex);
+  --active-heading-font: var(--font-sans);
+  --active-meta-font: var(--font-sans);
   --active-body-size: 1.25rem;       /* 20px */
   --active-body-size-sm: 1.125rem;   /* 18px */
   --active-line-height: 1.62;
@@ -86,7 +86,7 @@ a:focus-visible {
   background: var(--ink);
   color: var(--paper);
   padding: 0.5rem 1rem;
-  font-family: var(--font-plex);
+  font-family: var(--font-sans);
   font-size: 0.85rem;
   z-index: 100;
 }

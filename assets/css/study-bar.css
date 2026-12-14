@@ -12,7 +12,7 @@
   background: #1f1f1d;
   color: #e9e8e2;
   border-top: 1px solid #3a3a36;
-  font-family: var(--font-plex);
+  font-family: var(--font-sans);
   font-size: 12px;
   line-height: 1.35;
   padding: 8px 16px;
@@ -51,7 +51,7 @@
   color: #cfcec7;
   border: 1px solid #44443f;
   padding: 3px 8px;
-  font-family: var(--font-plex);
+  font-family: var(--font-sans);
   font-size: 11.5px;
   line-height: 1.3;
   text-decoration: none;
@@ -87,7 +87,7 @@
   background: #1f1f1d;
   color: #e9e8e2;
   border: 1px solid #44443f;
-  font-family: var(--font-plex);
+  font-family: var(--font-sans);
   font-size: 11.5px;
   padding: 5px 10px;
   cursor: pointer;
@@ -173,11 +173,11 @@ html[data-type-mode="quattro"] {
   --active-heading-weight: 700;       /* Authentic iA Writer Quattro Bold */
 }
 
-/* Mode C: IBM Plex Sans Structural Headings + Alternate Body */
-html[data-type-mode="plex-goudy"] {
+/* Mode C: Source Sans 3 Structural Headings + Alternate Body */
+html[data-type-mode="sans-goudy"] {
   --active-body-font: var(--font-goudy);
-  --active-heading-font: var(--font-plex);
-  --active-meta-font: var(--font-plex);
+  --active-heading-font: var(--font-sans);
+  --active-meta-font: var(--font-sans);
   --active-body-size: 1.25rem;        /* 20px */
   --active-body-size-sm: 1.125rem;    /* 18px */
   --active-line-height: 1.62;
@@ -185,10 +185,10 @@ html[data-type-mode="plex-goudy"] {
   --active-heading-weight: 600;
 }
 
-html[data-type-mode="plex-quattro"] {
+html[data-type-mode="sans-quattro"] {
   --active-body-font: var(--font-quattro);
-  --active-heading-font: var(--font-plex);
-  --active-meta-font: var(--font-plex);
+  --active-heading-font: var(--font-sans);
+  --active-meta-font: var(--font-sans);
   --active-body-size: 1.075rem;       /* 17.2px */
   --active-body-size-sm: 0.9875rem;   /* 15.8px */
   --active-line-height: 1.74;

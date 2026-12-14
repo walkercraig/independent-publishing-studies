@@ -2,7 +2,7 @@
    CRAIG WALKER (walkercraig.com) — Design Study I
    Identity: Writer's personal papers, commonplace book, correspondence & heirloom.
    Palette: Strictly monochromatic (#F4F4F2 paper, #282828 ink, #676767, #B9B9B7).
-   Default Type: iA Writer Quattro prose + Sorts Mill Goudy titles + Plex dates.
+   Default Type: iA Writer Quattro prose + Sorts Mill Goudy titles + Source Sans dates.
    ========================================================================== */
 
 :root {
@@ -16,7 +16,7 @@
   /* Study Default: Typewritten correspondence body + literary serif titles */
   --active-body-font: var(--font-quattro);
   --active-heading-font: var(--font-goudy);
-  --active-meta-font: var(--font-plex);
+  --active-meta-font: var(--font-sans);
   --active-body-size: 1.075rem;      /* 17.2px */
   --active-body-size-sm: 0.9875rem;  /* 15.8px */
   --active-line-height: 1.74;
@@ -85,7 +85,7 @@ a:focus-visible {
   background: var(--ink);
   color: var(--paper);
   padding: 0.5rem 1rem;
-  font-family: var(--font-plex);
+  font-family: var(--font-sans);
   font-size: 0.85rem;
   z-index: 100;
 }
@@ -498,7 +498,7 @@ figure.archival-figure figcaption {
 
 .marginalia-note__tag {
   display: block;
-  font-family: var(--font-plex);
+  font-family: var(--font-sans);
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
