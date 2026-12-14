@@ -2,7 +2,7 @@
    CHICAGO JOURNAL (chicagojournal.com) — Design Study II
    Identity: Independent civic newspaper — grounded, intelligent, locally rooted.
    Palette: Paper #FBFAF6, Ink #292927, Sky Blue #90C5E0, Civic Red #A62736.
-   Default Type: Source Sans 3 headlines/kickers/ledgers + Sorts Mill Goudy prose.
+   Default Type: Beveled Sorts Mill Goudy wordmark + Source Sans 3 throughout.
    ========================================================================== */
 
 :root {
@@ -19,13 +19,13 @@
   --selection-bg: #D8E9F2;
   --input-bg: #FFFFFF;
 
-  /* Study Default: Crisp civic sans headlines + classical serif reporting prose */
-  --active-body-font: var(--font-goudy);
+  /* Study Default: Clean Source Sans 3 throughout (optically tuned for long-form) */
+  --active-body-font: var(--font-sans);
   --active-heading-font: var(--font-sans);
   --active-meta-font: var(--font-sans);
-  --active-body-size: 1.25rem;       /* 20px */
-  --active-body-size-sm: 1.125rem;   /* 18px */
-  --active-line-height: 1.62;
+  --active-body-size: 1.125rem;      /* 18px desktop — optimal for Source Sans 3 prose */
+  --active-body-size-sm: 1.03125rem; /* 16.5px mobile */
+  --active-line-height: 1.66;
   --active-measure: 39.5rem;
   --active-heading-weight: 600;
 }
@@ -332,10 +332,15 @@ html[data-theme="dark"] .cj-wordmark {
 
 .lead-dispatch__deck {
   font-family: var(--active-body-font);
-  font-size: 1.16rem;
-  line-height: 1.52;
+  font-size: 1.1rem;
+  line-height: 1.54;
   color: var(--deck-ink);
   margin: 0 0 0.9rem;
+}
+
+html[data-type-mode="goudy"] .lead-dispatch__deck,
+html[data-type-mode="sans-goudy"] .lead-dispatch__deck {
+  font-size: 1.18rem;
 }
 
 html[data-type-mode="quattro"] .lead-dispatch__deck {
@@ -520,10 +525,15 @@ html[data-type-mode="quattro"] .cj-article-title {
 .cj-article-deck {
   font-family: var(--active-body-font);
   font-style: italic;
-  font-size: 1.22rem;
-  line-height: 1.5;
+  font-size: 1.14rem;
+  line-height: 1.52;
   color: var(--deck-ink);
   margin: 0 0 1.1rem;
+}
+
+html[data-type-mode="goudy"] .cj-article-deck,
+html[data-type-mode="sans-goudy"] .cj-article-deck {
+  font-size: 1.24rem;
 }
 
 html[data-type-mode="quattro"] .cj-article-deck {

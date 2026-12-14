@@ -81,8 +81,8 @@
         '<button type="button" class="study-bar__btn" data-set-type="default">Study Default</button>' +
         '<button type="button" class="study-bar__btn" data-set-type="goudy">All Sorts Mill Goudy</button>' +
         '<button type="button" class="study-bar__btn" data-set-type="quattro">All iA Writer Quattro</button>' +
-        '<button type="button" class="study-bar__btn" data-set-type="' + (pub === "craig-walker" ? "sans-goudy" : "sans-quattro") + '">' +
-          (pub === "craig-walker" ? "Source Sans + Goudy" : "Source Sans + Quattro") +
+        '<button type="button" class="study-bar__btn" data-set-type="' + (pub === "almanack" ? "sans-quattro" : "sans-goudy") + '">' +
+          (pub === "almanack" ? "Source Sans + Quattro" : "Source Sans + Goudy") +
         '</button>' +
       '</div>' +
       '<div class="study-bar__group" role="group" aria-label="Paragraph and margin options">' +
