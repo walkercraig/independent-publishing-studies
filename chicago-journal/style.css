@@ -986,10 +986,11 @@ html[data-theme="dark"] .cj-vignette img {
 
 .site-footer__row {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   width: 100%;
-  gap: 0.5rem 1.5rem;
+  gap: 0.35rem;
 }
 
 .site-footer a {
