@@ -2,7 +2,7 @@
    CRAIG WALKER (walkercraig.com) — Design Study I
    Identity: Writer's personal papers, commonplace book, correspondence & heirloom.
    Palette: Strictly monochromatic (#F4F4F2 paper, #282828 ink, #676767, #B9B9B7).
-   Default Type: iA Writer Quattro prose + Sorts Mill Goudy titles + Source Sans dates.
+   Default Type: Sorts Mill Goudy beveled wordmark + Source Sans 3 headings/meta + iA Writer Quattro prose.
    ========================================================================== */
 
 :root {
@@ -15,15 +15,15 @@
   --quote-ink: #3C3C3C;
   --selection-bg: #DCDCD8;
 
-  /* Study Default: Typewritten correspondence body + literary serif titles */
+  /* Study Default: Clean Source Sans 3 headings/structure + iA Writer Quattro prose */
   --active-body-font: var(--font-quattro);
-  --active-heading-font: var(--font-goudy);
+  --active-heading-font: var(--font-sans);
   --active-meta-font: var(--font-sans);
   --active-body-size: 1.075rem;      /* 17.2px */
   --active-body-size-sm: 0.9875rem;  /* 15.8px */
   --active-line-height: 1.74;
   --active-measure: 38rem;
-  --active-heading-weight: 400;
+  --active-heading-weight: 600;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -227,11 +227,16 @@ html[data-theme="dark"] .cw-wordmark {
 /* Quiet Epigraph / Notebook Note on Homepage */
 .epigraph-intro {
   font-family: var(--active-heading-font);
-  font-style: italic;
+  font-weight: 400;
   color: var(--gray);
-  font-size: 1.15rem;
-  line-height: 1.55;
+  font-size: 1.04rem;
+  line-height: 1.6;
   margin: 0 0 2.75rem;
+}
+
+html[data-type-mode="goudy"] .epigraph-intro {
+  font-style: italic;
+  font-size: 1.15rem;
 }
 
 /* Section Labels */
@@ -341,11 +346,17 @@ html[data-theme="dark"] .cw-wordmark {
 
 .contents-title {
   font-family: var(--active-heading-font);
-  font-weight: var(--active-heading-weight);
+  font-weight: 500;
   font-synthesis-weight: none;
-  font-size: 1.22rem;
+  font-size: 1.08rem;
   line-height: 1.35;
+  letter-spacing: -0.005em;
   color: var(--ink);
+}
+
+html[data-type-mode="goudy"] .contents-title {
+  font-weight: 400;
+  font-size: 1.24rem;
 }
 
 html[data-type-mode="quattro"] .contents-title {
@@ -388,17 +399,18 @@ html[data-type-mode="quattro"] .contents-title {
 
 /* Poetry / Verse Styling */
 .verse {
-  font-family: var(--font-goudy);
-  font-size: 1.18rem;
-  line-height: 1.62;
+  font-family: var(--active-body-font);
+  font-size: 1rem;
+  line-height: 1.7;
   margin: 1.25rem 0;
-  padding-left: 0.75rem;
+  padding-left: 0.85rem;
   border-left: 1px solid var(--light-gray);
 }
 
-html[data-type-mode="quattro"] .verse {
-  font-family: var(--font-quattro);
-  font-size: 1rem;
+html[data-type-mode="goudy"] .verse,
+html[data-type-mode="sans-goudy"] .verse {
+  font-size: 1.18rem;
+  line-height: 1.62;
 }
 
 .verse p {
@@ -434,10 +446,15 @@ html[data-type-mode="quattro"] .verse {
   font-family: var(--active-heading-font);
   font-weight: var(--active-heading-weight);
   font-synthesis-weight: none;
-  font-size: clamp(1.85rem, 3.5vw, 2.45rem);
+  font-size: clamp(1.75rem, 3.4vw, 2.25rem);
   line-height: 1.18;
-  margin: 0 0 0.85rem;
-  letter-spacing: -0.01em;
+  margin: 0 0 0.75rem;
+  letter-spacing: -0.015em;
+}
+
+html[data-type-mode="goudy"] .article-title {
+  font-size: clamp(1.9rem, 3.6vw, 2.5rem);
+  letter-spacing: -0.005em;
 }
 
 html[data-type-mode="quattro"] .article-title {
@@ -447,15 +464,21 @@ html[data-type-mode="quattro"] .article-title {
 
 .article-subtitle {
   font-family: var(--active-heading-font);
-  font-style: italic;
-  font-size: 1.2rem;
-  line-height: 1.5;
+  font-weight: 400;
+  font-size: 1.08rem;
+  line-height: 1.55;
   color: var(--gray);
   margin: 0 0 1.25rem;
 }
 
+html[data-type-mode="goudy"] .article-subtitle {
+  font-style: italic;
+  font-size: 1.2rem;
+}
+
 html[data-type-mode="quattro"] .article-subtitle {
-  font-size: 1.02rem;
+  font-style: italic;
+  font-size: 1rem;
 }
 
 .article-meta {
@@ -479,13 +502,19 @@ html[data-type-mode="quattro"] .article-subtitle {
   font-family: var(--active-heading-font);
   font-weight: var(--active-heading-weight);
   font-synthesis-weight: none;
-  font-size: 1.48rem;
+  font-size: 1.28rem;
   line-height: 1.3;
-  margin: 2.4em 0 0.75em;
+  letter-spacing: -0.01em;
+  margin: 2.3em 0 0.7em;
+}
+
+html[data-type-mode="goudy"] .prose h2 {
+  font-size: 1.48rem;
+  letter-spacing: 0;
 }
 
 html[data-type-mode="quattro"] .prose h2 {
-  font-size: 1.2rem;
+  font-size: 1.18rem;
 }
 
 .prose blockquote {
@@ -726,9 +755,9 @@ sup.fn-ref a:hover {
 
 .correspondence-box h2 {
   font-family: var(--active-heading-font);
-  font-weight: 400;
+  font-weight: var(--active-heading-weight);
   font-synthesis-weight: none;
-  font-size: 1.35rem;
+  font-size: 1.22rem;
   margin: 0 0 0.45rem;
 }
 
