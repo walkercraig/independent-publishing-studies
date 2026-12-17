@@ -62,14 +62,13 @@
       dataId: "photo-pool",
       hostId: "photo-slot",
       render: function (el, item, onNext) {
-        var pos = item.position ? ' style="object-position:' + item.position + ';"' : "";
         el.innerHTML =
           '<div class="notebook-meta-row">' +
             '<div class="notebook-meta">' + item.meta + '</div>' +
             '<button type="button" class="drawer-shuffle" aria-label="Show another photograph">Another</button>' +
           '</div>' +
           '<figure class="cw-figure" style="margin: 0.5rem 0 0;">' +
-            '<img class="cw-figure__photo" src="' + item.src + '" alt="' + item.alt + '"' + pos + ' loading="lazy">' +
+            '<img class="cw-figure__photo" src="' + item.src + '" alt="' + item.alt + '" loading="lazy">' +
             '<figcaption>' + item.caption + '</figcaption>' +
           '</figure>';
         var btn = el.querySelector(".drawer-shuffle");
