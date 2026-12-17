@@ -32,16 +32,18 @@
   if (currentType === "plex-goudy") currentType = "sans-goudy";
   if (currentType === "plex-quattro") currentType = "sans-quattro";
   if (pub === "almanack" && currentType === "sans-goudy") currentType = "default";
+  if (pub === "craigwalker-org" && currentType === "sans-quattro") currentType = "default";
   var currentPara = getSaved(STORAGE_PARA, "default");
   var currentMarg = getSaved(STORAGE_MARG, "on");
   var currentTheme = getSaved(STORAGE_THEME, "light");
-  var isHidden = getSaved(STORAGE_HIDE, "false") === "true";
+  var savedHide = getSaved(STORAGE_HIDE, "");
+  var isHidden = savedHide ? savedHide === "true" : window.innerWidth <= 720;
 
   function applyState() {
     root.setAttribute("data-type-mode", currentType);
     root.setAttribute("data-para-mode", currentPara);
     root.setAttribute("data-marginalia", currentMarg);
-    if (pub === "craig-walker" || pub === "chicago-journal") {
+    if (pub === "craig-walker" || pub === "chicago-journal" || pub === "craigwalker-org") {
       root.setAttribute("data-theme", currentTheme);
     }
     if (isHidden) {
@@ -72,6 +74,7 @@
       '<div class="study-bar__group">' +
         '<span class="study-bar__label">Study:</span>' +
         '<a class="study-bar__link" href="../index.html">Folio</a>' +
+        '<a class="study-bar__link" href="../craigwalker-org/' + targetFile + '"' + (pub === "craigwalker-org" ? ' aria-current="true"' : "") + '>craigwalker.org</a>' +
         '<a class="study-bar__link" href="../craig-walker/' + targetFile + '"' + (pub === "craig-walker" ? ' aria-current="true"' : "") + '>Craig Walker</a>' +
         '<a class="study-bar__link" href="../chicago-journal/' + targetFile + '"' + (pub === "chicago-journal" ? ' aria-current="true"' : "") + '>Chicago Journal</a>' +
         '<a class="study-bar__link" href="../almanack/' + targetFile + '"' + (pub === "almanack" ? ' aria-current="true"' : "") + '>Almanack</a>' +
@@ -90,7 +93,7 @@
         '<button type="button" class="study-bar__btn" data-set-para="default">Default</button>' +
         '<button type="button" class="study-bar__btn" data-set-para="indent">Book Indent</button>' +
         '<button type="button" class="study-bar__btn" data-set-para="spaced">Spaced</button>' +
-        (pub === "craig-walker" || pub === "chicago-journal"
+        (pub === "craig-walker" || pub === "chicago-journal" || pub === "craigwalker-org"
           ? '<button type="button" class="study-bar__btn" data-toggle-theme="1">Dark Mode</button>'
           : '') +
         (document.querySelector(".marginalia-note")
@@ -234,14 +237,20 @@
         e.preventDefault();
         var emailEl = this.querySelector('input[type="email"]');
         var checked = this.querySelectorAll('input[type="checkbox"]:checked');
+        var hasCheckboxes = this.querySelectorAll('input[type="checkbox"]').length > 0;
         var pubs = [];
         for (var c = 0; c < checked.length; c++) {
           pubs.push(checked[c].value);
         }
         var note = this.querySelector("[data-form-feedback]");
         if (note) {
-          if (!pubs.length) {
+          if (hasCheckboxes && !pubs.length) {
             note.textContent = "Please select at least one publication to receive.";
+          } else if (!hasCheckboxes) {
+            note.textContent =
+              "Prototype preview: " +
+              (emailEl && emailEl.value ? emailEl.value : "reader") +
+              " recorded for craigwalker.org correspondence.";
           } else {
             note.textContent =
               "Prototype preview: " +

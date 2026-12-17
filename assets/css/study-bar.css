@@ -111,12 +111,26 @@ html:not([data-study-hidden="true"]) body {
   .study-bar {
     padding: 8px 10px;
     gap: 6px 10px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    justify-content: flex-start;
+  }
+  .study-bar__group {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+  .study-bar__btn,
+  .study-bar__link {
+    white-space: nowrap;
+    padding: 5px 9px;
+    font-size: 12px;
   }
   .study-bar__label {
     display: none;
   }
   html:not([data-study-hidden="true"]) body {
-    padding-bottom: 92px;
+    padding-bottom: 64px;
   }
 }
 

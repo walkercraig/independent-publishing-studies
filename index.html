@@ -51,6 +51,34 @@
       max-width: 42rem;
       margin: 0 0 2.25rem;
     }
+    .consolidated-feature {
+      border-top: 2px solid #14365E;
+      border-bottom: 1px solid var(--rule);
+      padding: 1.75rem 0 2rem;
+      margin-bottom: 2.25rem;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 1.75rem 2.25rem;
+      align-items: start;
+    }
+    @media (max-width: 760px) {
+      .consolidated-feature { grid-template-columns: 1fr; gap: 1.25rem; }
+    }
+    .consolidated-feature h2 {
+      font-weight: 400;
+      font-synthesis-weight: none;
+      font-size: 1.85rem;
+      margin: 0 0 0.25rem;
+      line-height: 1.2;
+    }
+    .consolidated-feature h2 a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .consolidated-feature h2 a:hover {
+      text-decoration: underline;
+      text-decoration-color: #A62736;
+    }
     .studies-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -61,7 +89,35 @@
       margin-bottom: 2.75rem;
     }
     @media (max-width: 860px) {
-      .studies-grid {
+      .consolidated-feature {
+      border-top: 2px solid #14365E;
+      border-bottom: 1px solid var(--rule);
+      padding: 1.75rem 0 2rem;
+      margin-bottom: 2.25rem;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 1.75rem 2.25rem;
+      align-items: start;
+    }
+    @media (max-width: 760px) {
+      .consolidated-feature { grid-template-columns: 1fr; gap: 1.25rem; }
+    }
+    .consolidated-feature h2 {
+      font-weight: 400;
+      font-synthesis-weight: none;
+      font-size: 1.85rem;
+      margin: 0 0 0.25rem;
+      line-height: 1.2;
+    }
+    .consolidated-feature h2 a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .consolidated-feature h2 a:hover {
+      text-decoration: underline;
+      text-decoration-color: #A62736;
+    }
+    .studies-grid {
         grid-template-columns: 1fr;
         gap: 2.25rem;
       }
@@ -189,10 +245,36 @@
 <body>
   <div class="folio">
     <p class="folio-kicker">Editorial Design &amp; Typography Studies &middot; Prepared for Craig Walker</p>
-    <h1>Three Homes for a Lifetime of Writing</h1>
+    <h1>Homes for a Lifetime of Writing</h1>
     <p class="lead">Working HTML &amp; CSS prototypes built with your actual writings, self-hosted SIL-OFL font files, zero frameworks, and Hitchens-inspired restraint.</p>
 
-    <section class="studies-grid" aria-label="Three publication studies">
+    <section class="consolidated-feature" aria-label="Consolidated craigwalker.org study">
+      <div>
+        <span class="study-num">Consolidated Study &middot; Active Direction</span>
+        <h2><a href="craigwalker-org/index.html">Craig Walker &mdash; craigwalker.org</a></h2>
+        <div class="study-domain">craigwalker.org (consolidating walkercraig.com, Almanack &amp; Chicago Journal)</div>
+        <div class="swatches" aria-label="Almanack warm paper palette">
+          <span class="swatch" style="background:#F9F8F3" title="Paper #F9F8F3"></span>
+          <span class="swatch" style="background:#28282A" title="Ink #28282A"></span>
+          <span class="swatch" style="background:#14365E" title="Navy Accent #14365E"></span>
+          <span class="swatch" style="background:#A62736" title="Red Accent #A62736"></span>
+        </div>
+        <p class="study-desc">Combines Almanack&rsquo;s centered Hitchens architecture, curved-shadow dividers, and warm cream palette with the beveled <em>Sorts Mill Goudy</em> <code>CRAIG WALKER</code> wordmark, <em>Source Sans 3</em> headings, and <em>iA Writer Quattro</em> prose&mdash;engineered cleanly for mobile and desktop.</p>
+        <p class="study-type-note"><strong>Default Type:</strong> Beveled Sorts Mill Goudy wordmark + Source Sans 3 headings &amp; dates + iA Writer Quattro body (17.2px / 1.74 desktop; 15.8px / 1.66 mobile). Switch live to Sorts Mill Goudy body anytime via the bottom Study pill.</p>
+      </div>
+      <div>
+        <ul class="study-links">
+          <li><a href="craigwalker-org/index.html"><span>Homepage (Unified Contents &amp; Notebook)</span><span>&rarr;</span></a></li>
+          <li><a href="craigwalker-org/archive.html"><span>Unified Archive &amp; Colophon</span><span>&rarr;</span></a></li>
+          <li><a href="craigwalker-org/article.html"><span>Long Essay (<em>The Author is Dead&hellip;</em>)</span><span>&rarr;</span></a></li>
+          <li><a href="craigwalker-org/essay.html"><span>American Letters (<em>Held in Usufruct</em>)</span><span>&rarr;</span></a></li>
+          <li><a href="craigwalker-org/dispatch.html"><span>Chicago Dispatch (<em>Open Chicago&rsquo;s Books</em>)</span><span>&rarr;</span></a></li>
+          <li><a href="craigwalker-org/letter.html"><span>Family Letter (<em>Trying to Leave&hellip;</em>)</span><span>&rarr;</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="studies-grid" aria-label="Earlier three-site studies">
       <!-- Study I -->
       <div class="study-col">
         <span class="study-num">Study I &middot; Commonplace &amp; Heirloom</span>
