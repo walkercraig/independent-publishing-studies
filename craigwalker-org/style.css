@@ -483,6 +483,47 @@ html[data-type-mode="quattro"] .hitchens-link__argument {
   border-bottom: 0;
 }
 
+.notebook-meta-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.notebook-meta-row .notebook-meta {
+  margin-bottom: 0;
+}
+
+.drawer-shuffle {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-family: var(--active-meta-font);
+  font-size: 0.68rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.24em;
+  transition: color 0.12s ease, text-decoration-color 0.12s ease;
+}
+
+.drawer-shuffle:hover,
+.drawer-shuffle:focus-visible {
+  color: var(--ink);
+  text-decoration-color: var(--red);
+}
+
+.cw-figure__photo {
+  max-height: 460px;
+  object-fit: cover;
+}
+
 .notebook-meta {
   font-family: var(--active-meta-font);
   font-size: 0.72rem;

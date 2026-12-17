@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../assets/css/study-bar.css">
   <script src="../assets/js/study-bar.js" defer></script>
+  <script src="random-drawer.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -69,7 +70,7 @@
       <div class="cw-divider" aria-hidden="true"></div>
       <nav class="cw-nav" aria-label="Primary">
         <ul>
-          <li><a href="index.html" aria-current="page">Contents</a></li>
+          <li><a href="index.html" aria-current="page">Latest</a></li>
           <li><a href="archive.html">Archive</a></li>
           <li><a href="article.html">Essay</a></li>
           <li><a href="essay.html">America</a></li>
@@ -81,7 +82,7 @@
 
     <main id="main">
 
-      <h1 class="cw-contents-heading">Table of Contents</h1>
+      <h1 class="cw-contents-heading">Latest</h1>
 
       <ul class="hitchens-list">
         <li class="hitchens-item">
@@ -156,36 +157,119 @@
       <section class="notebook-section" aria-labelledby="notebook-heading">
         <h2 class="cw-contents-heading" id="notebook-heading">From the Notebook</h2>
 
-        <article class="notebook-entry">
-          <div class="notebook-meta"><time datetime="2026-12-08">December 8, 2026</time> &middot; Observation &middot; <a href="#note-dec-8">#</a></div>
+        <article class="notebook-entry" id="notebook-slot">
+          <div class="notebook-meta"><time datetime="2026-12-08">December 8, 2026</time> &middot; Observation</div>
           <p id="note-dec-8">The hardware store on Northwest Highway still writes receipts on two-part carbon paper when the register terminal freezes in cold weather. Nobody in line complained. Three grown men stood quietly watching an older clerk do long addition in pencil on the corner of a kraft paper bag, and for forty-five seconds the whole room had the posture of people watching a violinist tune.</p>
         </article>
 
-        <article class="notebook-entry">
-          <div class="notebook-meta"><time datetime="2025-11-29">November 29, 2025</time> &middot; Poem &middot; <em>Toast 6</em></div>
-          <div class="verse">
-            <p><span class="verse-line">To the wanderers and the weary,</span><span class="verse-line">to those who crossed storms with nothing but a stubborn heart</span><span class="verse-line">and to the quiet who stayed behind and kept the fire lit.</span></p>
-            <p><span class="verse-line">Here is to the laughter that lingers in old rooms,</span><span class="verse-line">to the empty chairs that still feel warm,</span><span class="verse-line">to the friends we lost on the way</span><span class="verse-line">and the strangers who will one day matter.</span></p>
-            <p><span class="verse-line">And when the night thins</span><span class="verse-line">and the last glass is drained,</span><span class="verse-line">remember this truth if nothing else:</span><span class="verse-line">Beauty was never in perfection</span><span class="verse-line">but in the foolhardy, holy act of gathering.</span><span class="verse-line">Communion.</span><span class="verse-line">And I say with a full heart and flawed hands</span><span class="verse-line">that this was good.</span><span class="verse-line">That this was worth the day.</span></p>
-          </div>
-        </article>
-
-        <article class="notebook-entry">
-          <div class="notebook-meta"><time datetime="2016-10-14">From the Photograph Box</time></div>
+        <article class="notebook-entry" id="photo-slot">
+          <div class="notebook-meta">From the Photograph Box</div>
           <figure class="cw-figure" style="margin: 0.5rem 0 0;">
-            <img src="../assets/images/flying-home-at-dawn.jpg" width="1400" height="788" alt="Airplane wing and horizon above dawn clouds." loading="lazy">
-            <figcaption><em>Flying Home at Dawn, Somewhere Over America.</em> Thirty-two thousand feet up, every town looks peaceful and every argument looks small.</figcaption>
+            <img class="cw-figure__photo" src="../assets/images/flying-home-at-dawn.jpg" width="1400" height="788" alt="Airplane wing and horizon above dawn clouds." loading="lazy">
+            <figcaption>Flying Home at Dawn, Somewhere Over America. Thirty-two thousand feet up, every town looks peaceful and every argument looks small.</figcaption>
           </figure>
         </article>
       </section>
 
-      <section class="almanac-extract" aria-label="Commonplace Extract">
+      <section class="almanac-extract" id="quote-slot" aria-label="Commonplace Extract">
         <div class="almanac-extract__rubric">From the Commonplace Book &middot; 1789</div>
         <blockquote>
           &ldquo;No society can make a perpetual constitution, or even a perpetual law. The earth belongs always to the living generation. They may manage it then, and what proceeds from it, as they please, during their usufruct.&rdquo;
         </blockquote>
         <cite>Thomas Jefferson &middot; Letter to James Madison</cite>
       </section>
+
+      <script id="notebook-pool" type="application/json">
+      [
+        {
+          "meta": "<time datetime=\"2026-12-08\">December 8, 2026</time> &middot; Observation",
+          "html": "<p id=\"note-dec-8\">The hardware store on Northwest Highway still writes receipts on two-part carbon paper when the register terminal freezes in cold weather. Nobody in line complained. Three grown men stood quietly watching an older clerk do long addition in pencil on the corner of a kraft paper bag, and for forty-five seconds the whole room had the posture of people watching a violinist tune.</p>"
+        },
+        {
+          "meta": "<time datetime=\"2025-11-29\">November 29, 2025</time> &middot; Poem &middot; Toast 6",
+          "html": "<div class=\"verse\"><p><span class=\"verse-line\">To the wanderers and the weary,</span><span class=\"verse-line\">to those who crossed storms with nothing but a stubborn heart</span><span class=\"verse-line\">and to the quiet who stayed behind and kept the fire lit.</span></p><p><span class=\"verse-line\">Here is to the laughter that lingers in old rooms,</span><span class=\"verse-line\">to the empty chairs that still feel warm,</span><span class=\"verse-line\">to the friends we lost on the way</span><span class=\"verse-line\">and the strangers who will one day matter.</span></p><p><span class=\"verse-line\">And when the night thins</span><span class=\"verse-line\">and the last glass is drained,</span><span class=\"verse-line\">remember this truth if nothing else:</span><span class=\"verse-line\">Beauty was never in perfection</span><span class=\"verse-line\">but in the foolhardy, holy act of gathering.</span><span class=\"verse-line\">Communion.</span><span class=\"verse-line\">And I say with a full heart and flawed hands</span><span class=\"verse-line\">that this was good.</span><span class=\"verse-line\">That this was worth the day.</span></p></div>"
+        },
+        {
+          "meta": "<time datetime=\"2026-11-19\">November 19, 2026</time> &middot; Flyleaf Note",
+          "html": "<p>&ldquo;We are careless of the things that endure because they make so little noise while they are enduring.&rdquo; Found penciled inside the back flyleaf of a secondhand paperback of Montaigne&rsquo;s <em>Essays</em>; no previous owner&rsquo;s name, only a 1974 Evanston train ticket used as a bookmark at &ldquo;Of Friendship.&rdquo;</p>"
+        },
+        {
+          "meta": "<time datetime=\"2026-03-03\">March 3, 2026</time> &middot; From <a href=\"article.html\">The Author is Dead</a>",
+          "html": "<p>In the age of infinite text, the scarce resources are not documents. They are demonstrated judgment, consistency over time, and the courage to sign your claims.</p>"
+        }
+      ]
+      </script>
+
+      <script id="photo-pool" type="application/json">
+      [
+        {
+          "meta": "From the Photograph Box &middot; 2016",
+          "src": "../assets/images/flying-home-at-dawn.jpg",
+          "alt": "Airplane wing and horizon above dawn clouds.",
+          "caption": "Flying Home at Dawn, Somewhere Over America. Thirty-two thousand feet up, every town looks peaceful and every argument looks small."
+        },
+        {
+          "meta": "From the Photograph Box &middot; Illinois",
+          "src": "../assets/images/chicago-grandview-autumn.jpg",
+          "alt": "Autumn trees overlooking the Illinois River valley along Grandview Drive.",
+          "caption": "Grandview Drive in autumn, overlooking the Illinois River valley along the bluff road Theodore Roosevelt once called the world&rsquo;s most beautiful drive."
+        },
+        {
+          "meta": "From the Photograph Box &middot; Chicago, 2024",
+          "src": "../assets/images/chicago-dnc-cpd-church.jpg",
+          "alt": "Chicago Police officers standing in formation outside a stone church during convention week.",
+          "position": "center 32%",
+          "caption": "Officers stationed along the West Side perimeter outside a stone church during the August 2024 convention week in Chicago."
+        },
+        {
+          "meta": "From the Archive &middot; June 27, 1858",
+          "src": "../assets/images/lincoln-1858-clipping.jpg",
+          "alt": "Archival June 1858 Illinois newspaper clipping referencing Abraham Lincoln.",
+          "caption": "Illinois newspaper archive, June 27, 1858 &mdash; two years before the wooden Wigwam rose at Wacker and Lake to nominate Abraham Lincoln."
+        },
+        {
+          "meta": "From the Photograph Box &middot; Election Day",
+          "src": "../assets/images/cleaned-gym-after-voting.jpg",
+          "alt": "Empty neighborhood gymnasium after election polling booths have been cleared.",
+          "caption": "A quiet neighborhood gymnasium once the voting booths were folded away &mdash; ordinary civic machinery returning to its weekday shape."
+        }
+      ]
+      </script>
+
+      <script id="quote-pool" type="application/json">
+      [
+        {
+          "rubric": "From the Commonplace Book &middot; 1789",
+          "quote": "&ldquo;No society can make a perpetual constitution, or even a perpetual law. The earth belongs always to the living generation. They may manage it then, and what proceeds from it, as they please, during their usufruct.&rdquo;",
+          "cite": "Thomas Jefferson &middot; Letter to James Madison"
+        },
+        {
+          "rubric": "From the Commonplace Book &middot; 1813",
+          "quote": "&ldquo;He who receives an idea from me, receives instruction himself without lessening mine; as he who lights his taper at mine, receives light without darkening me.&rdquo;",
+          "cite": "Thomas Jefferson &middot; Letter to Isaac McPherson"
+        },
+        {
+          "rubric": "From the Commonplace Book &middot; 1861",
+          "quote": "&ldquo;This same people have wisely given their public servants but little power for mischief, and have with equal wisdom provided for the return of that little to their own hands at very short intervals.&rdquo;",
+          "cite": "Abraham Lincoln &middot; First Inaugural Address"
+        },
+        {
+          "rubric": "From the Commonplace Book &middot; 1801",
+          "quote": "&ldquo;Though the will of the majority is in all cases to prevail, that will to be rightful must be reasonable; that the minority possess their equal rights, which equal law must protect, and to violate would be oppression.&rdquo;",
+          "cite": "Thomas Jefferson &middot; First Inaugural Address"
+        },
+        {
+          "rubric": "From the Commonplace Book &middot; 1971",
+          "quote": "&ldquo;A wealth of information creates a poverty of attention.&rdquo;",
+          "cite": "Herbert A. Simon &middot; Designing Organizations for an Information-Rich World"
+        },
+        {
+          "rubric": "From the Commonplace Book &middot; Epigraph",
+          "quote": "&ldquo;Imagine the amazing good fortune of the generation that gets to see the end of the world&hellip;&rdquo;",
+          "cite": "Jean Baudrillard &middot; Cool Memories"
+        }
+      ]
+      </script>
 
       <aside class="cw-patron" aria-label="Edition Patron">
         <span class="cw-patron__label">Underwritten in Part By</span>
